@@ -1,0 +1,32 @@
+from itertools import permutations
+
+w1 = input("Enter First Word: ").upper()    
+w2 = input("Enter Second Word: ").upper()
+res = input("Enter Result Word: ").upper()
+
+letters = "".join(dict.fromkeys(w1 + w2 + res))  
+
+if len(letters) > 10:
+    print("No Solution Possible")
+else:
+    for p in permutations("0123456789", len(letters)):
+        d = dict(zip(letters, p))
+
+        if d[w1[0]] == '0' or d[w2[0]] == '0' or d[res[0]] == '0':
+            continue
+
+        n1 = int("".join(d[ch] for ch in w1))     
+        n2 = int("".join(d[ch] for ch in w2))
+        n3 = int("".join(d[ch] for ch in res))
+
+        if n1 + n2 == n3:
+            print("\nSolution Found")
+            print("\nLetter Mapping:")
+            for k, v in d.items():
+                print(k, "=", v)
+
+            print("\nAnswer:")
+            print(n1, "+", n2, "=", n3)
+            break
+    else:
+        print("No Solution Found")
